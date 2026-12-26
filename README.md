@@ -17,3 +17,11 @@ Browser settings, profiles, schedules and history are specific to each origin. A
 ## Tests and training
 
 Run `for f in training/*test.cjs; do TZ=Asia/Kolkata node "$f" || exit 1; done` from the project root. Training tools and evaluation results are in training/. The trained models and command library are included. Retraining requires separate input datasets. See training/emotions/README.md and the Python scripts for details.
+
+## Screenshots
+
+[Open Athena](https://vera-athena-niva-avin.onrender.com) and try the demo home without connecting any devices.
+
+| Voice assistant | Demo home | Schedule |
+| --- | --- | --- |
+| ![Standby screen and voice controls](athena-assistant.jpg) | ![Simulated device categories and home controls](athena-home.jpg) | ![Calendar and upcoming events](athena-schedule.jpg) |
