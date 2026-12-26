@@ -1,0 +1,7 @@
+Kokoro JS 1.2.1 by hexgrad and contributors, Apache 2.0
+https://www.npmjs.com/package/kokoro-js/v/1.2.1
+The web bundle was modified to load af_heart and bf_emma from this directory.
+Voice clips were synthesized from the lines in samples.js using the quantized model
+https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX
+Original model https://huggingface.co/hexgrad/Kokoro-82M
+ONNX Runtime Web runtime files from @huggingface/transformers 3.5.1, MIT (ORT-LICENSE.txt).
