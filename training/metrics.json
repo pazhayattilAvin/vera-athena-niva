@@ -1,0 +1,13 @@
+{
+  "algorithm": "TF-IDF unigrams and bigrams + multinomial logistic regression",
+  "train": 8000,
+  "augmentation": 1256,
+  "validation": 1000,
+  "test": 1000,
+  "labels": 34,
+  "C": 24,
+  "validation_accuracy": 0.924,
+  "test_accuracy": 0.906,
+  "test_macro_f1": 0.8980211097146581,
+  "features": 1242
+}

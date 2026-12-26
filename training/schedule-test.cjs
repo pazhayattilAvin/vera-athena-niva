@@ -1,0 +1,20 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
+const source=['engine','schedule'].map(f=>fs.readFileSync('dist/'+f+'.js','utf8')).join('\n;')
+vm.runInNewContext(source+`
+let now=Date.now(),r=parsePlan('schedule a team meeting tomorrow at 3 pm for 45 minutes and remind me 10 minutes before')
+assert.equal(hm(r.start),'15:00');assert.equal(r.lead,10);assert.equal(r.duration,45)
+assert.equal(stamp(r.start),stamp(shift(now,1)));assert.equal(r.name,'Team meeting')
+assert.equal(hm(parsePlan('meeting friday at five thirty pm').start),'17:30')
+assert.equal(hm(parsePlan('team meeting tomorrow at 3 p.m.').start),'15:00')
+assert(parsePlan('meeting in ten minutes').start>=now+10*MIN)
+let e={id:'1',name:'Test meeting',start:now+10*MIN,end:now+40*MIN,lead:10,place:'Office'}
+s.events=[e];assert(conflict(e.start+MIN,e.end));assert(!conflict(e.end,e.end+MIN))
+assert.equal(calendarData(e).split('BEGIN:VALARM').length,3)
+assert(calendarData(e).includes('TRIGGER:-PT10M'))
+Date.now=()=>now
+scheduleTick();assert(e.early);assert.equal(alertQueue.length,1)
+dismissAlert(true);assert.equal(alertQueue.length,0);now+=5*MIN;scheduleTick();assert.equal(alertQueue.length,1)
+now+=5*MIN;scheduleTick();assert(e.started);assert(alertQueue[0].text.includes('starts now'))
+dismissAlert(false);scheduleTick();assert.equal(alertQueue.length,0)
+console.log('Schedule checks passed')
+`,{assert,console,TextEncoder,URL,dataRows:[],localStorage:{setItem(){}},s:{},window:{},modal:{open:false},$:()=>({}),page:0,ic(){},btn(){},esc:x=>x,say(){},document:{body:{append(){}}},stopVoice(){},resume(){}})
