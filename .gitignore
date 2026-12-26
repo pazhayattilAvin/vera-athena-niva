@@ -1,0 +1,10 @@
+.env*
+node_modules/
+__pycache__/
+*.pyc
+*.m4a
+*.wav
+*.webm
+*.zip
+Avin-Athena.json
+*.local.json
